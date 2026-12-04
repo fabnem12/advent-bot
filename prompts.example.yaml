@@ -1,0 +1,37 @@
+# Template for generating the 24 closed-door images with an image model.
+# Copy it to prompts.yaml (git-ignored), write your own style and 24 days, then
+# ask your image tool something like:
+#   "Read prompts.yaml. For each entry in `days`, generate one image from
+#    `style` + the day's `setting` + `motif` + `number`, replacing {n} with the
+#    day number, and save it to the `output` path (with {nn} = 2-digit day)."
+#
+# The bot looks for images/doors/day-01.png ... day-24.png (DOORS_DIR).
+# Generate and check a few days first, and save each day under its own file
+# name: batch generations sometimes mix up which image belongs to which day.
+
+output: images/doors/day-{nn}.png
+size: 1024x1024
+
+style: >
+  Square illustration in the style of a vintage travel poster: flat colours,
+  clean geometric shapes, subtle print grain. Limited palette: red, snow white,
+  pine green, midnight blue, warm gold accents. Winter Christmas atmosphere.
+  The day number "{n}" is integrated into the scene as its focal point,
+  following the number hint: large (about a quarter of the image height), bold,
+  high contrast, instantly readable even as a small thumbnail.
+  No other text, no logos, no brand names. Consistent framing and style across
+  a series of 24.
+
+# One entry per day, in order (24 in total). Naming a different place in each
+# `setting` keeps the series varied; without it, models repeat the same scenery.
+days:
+  - setting: "A snowy mountain village at dusk."
+    motif: "A single lantern glowing on a wooden doorstep."
+    number: "The '1' is the lantern's tall glowing flame."
+  - setting: "A frozen lake surrounded by fir trees."
+    motif: "Two skaters gliding under a starry sky."
+    number: "The skate tracks carve a big, clear '2' into the ice."
+  - setting: "A cosy kitchen, snow falling outside the window."
+    motif: "Freshly baked biscuits cooling on a tray."
+    number: "The largest biscuit in the centre is shaped like a '3'."
+  # ... continue up to day 24.

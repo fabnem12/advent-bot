@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and runtime state
+.env
+data/
+
+# Personal calendar content: door images, generated art and their prompts.
+# Only the generic template prompts.example.yaml is published.
+images/
+prompts.yaml
+prompts-light.yaml
+prompts*.yaml
+!prompts.example.yaml
+prompts-*.md
+*.zip

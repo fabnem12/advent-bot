@@ -1,0 +1,26 @@
+[project]
+name = "advent-bot"
+version = "0.1.0"
+description = "Discord advent calendar bot"
+requires-python = ">=3.12"
+dependencies = ["discord.py>=2.5"]
+
+[dependency-groups]
+dev = ["pyright", "pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["images"]  # image tooling scripts, not part of the bot
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pyright]
+include = ["advent_bot", "tests"]
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
