@@ -3,7 +3,7 @@ name = "advent-bot"
 version = "0.1.0"
 description = "Discord advent calendar bot"
 requires-python = ">=3.12"
-dependencies = ["discord.py>=2.5"]
+dependencies = ["discord.py>=2.5", "aiohttp>=3.9"]  # aiohttp: image downloads
 
 [dependency-groups]
 dev = ["pyright", "pytest", "ruff"]

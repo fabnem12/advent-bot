@@ -48,7 +48,6 @@ class Config:
             admin_user_id=int(e["ADMIN_USER_ID"]),
             admin_guild_id=int(e["ADMIN_GUILD_ID"]),
             admin_channel_id=int(e["ADMIN_CHANNEL_ID"]),
-            # 15:00 UTC = 7:00 in California in December (PST)
             default_send_time=store.parse_time(e.get("DEFAULT_SEND_TIME", "15:00")),
             reminder_time=time.fromisoformat(reminder).replace(tzinfo=UTC),
             data_dir=Path(e.get("DATA_DIR", "data")),
@@ -195,7 +194,9 @@ class AdventBot(discord.Client):
         for user_id, day in store.due(self.db, now):
             try:
                 await self.send_door(user_id, day)
-            except discord.HTTPException as e:
+            except Exception as e:
+                # Catch everything: an exception escaping a tasks.loop would stop all deliveries.
+                log.exception("Delivery of day %s to %s failed", day, user_id)
                 await self.notify(f"❌ Impossible d'envoyer la case {day} à <@{user_id}> : {e}")
             # Marked even on failure to avoid retrying every minute; resend with /day send.
             store.mark_sent(self.db, user_id, day, now)
@@ -517,7 +518,7 @@ class DayGroup(
             raise app_commands.AppCommandError("donne au moins une image, un lien ou un texte.")
         if url and not url.startswith(("http://", "https://")):
             raise app_commands.AppCommandError("le lien doit commencer par http(s)://")
-        if image and not (image.content_type or "").startswith("image/"):
+        if image and not store.is_image(image.content_type, image.filename):
             raise app_commands.AppCommandError("la pièce jointe n'est pas une image.")
         await interaction.response.defer(ephemeral=True)
         if replace_images:

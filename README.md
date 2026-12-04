@@ -13,9 +13,10 @@ Every receiver has their own content for each day and their own delivery time.
 
 ## How it works
 
-- **Daily doors:** at each receiver's delivery time (UTC), the bot sends door N on
-  December N, with the image `images/doors/day-NN.png` if it exists. If the bot was
-  offline at that time, the door is sent as soon as it is back.
+- **Daily doors:** on December N (UTC date), at each receiver's delivery time (UTC), the
+  bot sends door N, with the image `images/doors/day-NN.png` if it exists. If the bot was
+  offline at that time, the door is sent as soon as it is back, as long as it is still the
+  same day; doors of missed days are not caught up, but `/day send` sends any door.
 - **Opening:** only the receiver can open their door. The content is read when the door
   is opened, so you can still fill in a day after its door was sent.
 - **Admin channel:** door openings (in DMs), failed deliveries, empty doors and receivers
@@ -72,7 +73,7 @@ and refused for anyone but `ADMIN_USER_ID`):
 | `/receiver time receiver time` | change a receiver's delivery time (`HH:MM` UTC) |
 | `/receiver list`, `/receiver remove receiver` | list or remove receivers |
 | `/day set receiver day [image] [url] [text] [replace_images]` | set a day's content. Fields left out keep their value; an image is *added* to the day's images, and `replace_images:True` removes the existing ones first |
-| `/day import [receiver] [channel]` | import the images of every thread of a channel, one thread per day (the day is the first number 1–24 in the thread name). Takes attachments, images posted as links and forwarded messages. Safe to rerun: only new images are added |
+| `/day import [receiver] [channel]` | import the images of every thread of a channel (default: `IMPORT_CHANNEL_ID`), one thread per day: the day is the first number 1–24 in the thread name. Takes attachments, images posted as links and forwarded messages. `receiver` can be left out when there is only one. Safe to rerun: only new images are added |
 | `/day preview receiver day` | show a day's content privately |
 | `/day send receiver day` | send a door right now (to test, or to resend) |
 | `/day clear receiver day` | empty a day |
